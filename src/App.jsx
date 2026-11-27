@@ -6,12 +6,20 @@ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const presets=[[10,'10 sn'],[30,'30 sn'],[60,'1 dk'],[300,'5 dk']];
 const format=n=>{const s=Math.ceil(Math.max(0,n));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;};
 
-function Bomb(){return <div className="bomb" aria-hidden="true"><div className="wick"><span/></div><div className="cap"/><div className="sphere"><div className="shine"/><div className="face">✦</div></div><div className="shadow"/></div>;}
+const bombDesigns = [
+  { id: 'classic', label: 'Klasik', symbol: '✦' },
+  { id: 'crystal', label: 'Kristal', symbol: '❄' },
+  { id: 'magma', label: 'Magma', symbol: '✹' },
+  { id: 'orbit', label: 'Yörünge', symbol: '◎' },
+];
+
+function Bomb({ design }){return <div className={`bomb bomb--${design.id}`} aria-hidden="true"><div className="wick"><span/></div><div className="cap"/><div className="sphere"><div className="shine"/><div className="face">{design.symbol}</div></div><div className="shadow"/></div>;}
 
 export default function App(){
   const [duration,setDuration]=useState(30);
   const [remaining,setRemaining]=useState(30);
   const [phase,setPhase]=useState('idle');
+  const [design, setDesign] = useState(bombDesigns[0]);
   const [sound,setSound]=useState(true);
   const [install,setInstall]=useState(null);
   const [draft,setDraft]=useState({minutes:'0',seconds:'30'});
@@ -56,7 +64,18 @@ export default function App(){
   const message=phase==='done'?'BOOM! Tekrar başlatabilirsin.':urgent?'Geri sayım bitiyor!':active?'Sayaç çalışıyor.':'Süreyi seç, geri sayımı başlat.';
   return <main id="app" className={`${active?'running':''} ${urgent?'urgent':''} ${phase==='done'?'exploded':''}`}>
     <header><div className="brand"><span className="mark">✹</span> BOOM<span className="accent">.</span><small> / TIMER</small></div><button className="sound" aria-pressed={sound} onClick={toggleSound}>♪ Ses {sound?'açık':'kapalı'}</button></header>
-    <section className="arena"><canvas id="fx" ref={canvas} aria-hidden="true"/><div className="scan"/><div className="status"><i/>{status}</div><Bomb/><div className="boom" aria-hidden="true">BOOM<span>!</span></div><div className="clock" role="timer" aria-label={`Kalan süre ${format(remaining)}`}>{format(remaining)}</div><div className="track"><div style={{width:`${100*clamp(remaining/duration,0,1)}%`}}/></div><p aria-live="polite">{message}</p></section>
+    <section className="arena"><canvas id="fx" ref={canvas} aria-hidden="true"/><div className="scan"/><div className="status"><i/>{status}</div><Bomb design={design}/><div className="boom" aria-hidden="true">BOOM<span>!</span></div><div className="clock" role="timer" aria-label={`Kalan süre ${format(remaining)}`}>{format(remaining)}</div><div className="track"><div style={{width:`${100*clamp(remaining/duration,0,1)}%`}}/></div><p aria-live="polite">{message}</p></section>
+    <fieldset className="design-picker" disabled={active}>
+      <legend>BOMBA TASARIMI</legend>
+      <div className="presets">
+        {bombDesigns.map(option => (
+          <button key={option.id} type="button" className={design.id === option.id ? 'selected' : ''}
+            aria-pressed={design.id === option.id} onClick={() => { setDesign(option); setPhase('idle'); setRemaining(duration); }}>
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </fieldset>
     <section className="controls"><div className="section-label">SÜREYİ AYARLA <span>DAKİKA : SANİYE</span></div><div className="time-inputs"><button disabled={active} onClick={()=>choose(duration-5)} aria-label="5 saniye azalt">−</button><div><label htmlFor="minutes" className="sr">Dakika</label><input id="minutes" type="number" min="0" max="59" inputMode="numeric" value={draft.minutes} disabled={active} onChange={e=>updateDraft('minutes',e.target.value)} onBlur={()=>choose(draftTotal())}/><b>:</b><label htmlFor="seconds" className="sr">Saniye</label><input id="seconds" type="number" min="0" max="59" inputMode="numeric" value={draft.seconds} disabled={active} onChange={e=>updateDraft('seconds',e.target.value)} onBlur={()=>choose(draftTotal())}/></div><button disabled={active} onClick={()=>choose(duration+5)} aria-label="5 saniye artır">+</button></div>
     <div className="presets">{presets.map(([n,label])=><button key={n} disabled={active} className={duration===n?'selected':''} aria-pressed={duration===n} onClick={()=>choose(n)}>{label}</button>)}</div><button className="primary" disabled={active} onClick={start}>{active?'GERİ SAYIM SÜRÜYOR':phase==='done'?'▶ TEKRAR BAŞLAT':'▶ BAŞLAT'}</button><button className="reset" onClick={()=>choose(duration)}>↻ SIFIRLA</button>{install&&<button className="install" onClick={async()=>{const event=install;setInstall(null);try{await event.prompt();}catch{}}}>↓ UYGULAMAYI YÜKLE</button>}</section>
     <footer>OYUN TARZI SAYAÇ <span>•</span> EKRANI AÇIK TUT</footer>

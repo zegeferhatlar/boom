@@ -1,2 +1,47 @@
 :root{color-scheme:dark;--red:#ff5051;--muted:#8d909e;--bg:#101116;--edge:#30323c}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 5%,#25232d 0%,#101116 50%,#0b0c10 100%);color:#f5f3ef;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:2px solid #ffbb65;outline-offset:3px}button:disabled,input:disabled{opacity:.42;cursor:default}#app{width:min(100%,430px)}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.brand{font-size:22px;letter-spacing:-1px;font-weight:950}.mark,.accent{color:#ff8354}.brand small{font-size:10px;letter-spacing:1px;color:var(--muted)}.sound{border:1px solid var(--edge);border-radius:999px;background:#1b1c24;color:#c9cbd4;padding:8px 12px;font-size:12px}.arena{position:relative;isolation:isolate;overflow:hidden;border:1px solid #35333d;border-radius:24px;background:radial-gradient(ellipse at 50% 44%,#32303c 0%,#1a1b23 43%,#13141b 75%);min-height:337px;text-align:center;padding:18px 24px 16px;box-shadow:0 18px 50px #0005}.scan{position:absolute;inset:0;z-index:-1;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 5px,#ffffff0b 6px 7px);pointer-events:none}.status{display:inline-flex;align-items:center;gap:7px;border:1px solid #41434c;border-radius:99px;padding:6px 12px;font-size:10px;letter-spacing:2px;color:#b9bac4;font-weight:800}.status i{width:7px;height:7px;border-radius:100%;background:#8d909e}.running .status i{background:#ffab60;box-shadow:0 0 10px #ffab60}.urgent .status{color:#ff7774;border-color:#864047}.urgent .status i{background:#ff5051}.bomb{width:164px;height:181px;position:relative;margin:9px auto 0;transform-origin:50% 82%;z-index:1}.sphere{position:absolute;left:14px;top:44px;width:138px;height:138px;border-radius:50%;background:radial-gradient(circle at 32% 24%,#727987 0%,#3a404d 19%,#222633 42%,#11131b 70%,#06070a 91%);box-shadow:inset -8px -10px 22px #0009,inset 1px 1px 3px #d0d2df50,0 8px 15px #0006;z-index:2}.shine{position:absolute;top:19px;left:27px;width:42px;height:17px;transform:rotate(-32deg);border-radius:50%;background:#e8efff33;filter:blur(4px)}.face{position:absolute;top:58px;left:56px;color:#929bab44;font-size:35px}.cap{position:absolute;top:33px;left:82px;width:42px;height:28px;border-radius:8px;transform:rotate(20deg);background:linear-gradient(110deg,#777b88,#292c36 40%,#13151b);z-index:1}.wick{position:absolute;top:5px;left:101px;width:33px;height:38px;border:6px solid #a18a70;border-left:0;border-bottom:0;border-radius:0 30px 0 0;transform:rotate(-20deg);z-index:1}.wick span{position:absolute;right:-12px;top:23px;width:13px;height:13px;border-radius:50%;background:#ffc36b;box-shadow:0 0 12px 4px #f77a36;opacity:.35}.running .wick span{opacity:1;animation:spark .25s alternate infinite}.shadow{position:absolute;bottom:-8px;left:15px;width:140px;height:22px;background:#0009;border-radius:50%;filter:blur(8px)}.running .bomb{animation:pulse .95s ease-in-out infinite alternate}.urgent .bomb{animation-duration:.22s}.clock{font:900 clamp(54px,15vw,76px)/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-5px;color:var(--red);font-variant-numeric:tabular-nums;text-shadow:0 0 23px #ff40466b;margin:16px 0 10px;position:relative;z-index:3}.track{height:4px;border-radius:10px;background:#3a3038;overflow:hidden}.track div{height:100%;width:100%;background:linear-gradient(90deg,#ff8b57,#ff454f);transition:width .1s linear}.arena p{font-size:12px;color:#a2a3b0;margin:11px 0 0;position:relative;z-index:3}.controls{margin-top:17px}.section-label{display:flex;justify-content:space-between;font-weight:800;font-size:11px;letter-spacing:1.2px;color:#c4c6d0}.section-label span{color:#777b89;font-size:10px}.time-inputs{display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:10px}.time-inputs>div{display:flex;align-items:center;justify-content:center;gap:8px;background:#1a1b22;border:1px solid var(--edge);border-radius:12px;flex:1;height:52px}.time-inputs input{width:58px;background:none;border:0;text-align:center;color:#f5f3ef;font:700 25px monospace;appearance:textfield;min-width:0}.time-inputs input::-webkit-inner-spin-button{appearance:none}.time-inputs button{width:52px;height:52px;background:#1c1d25;color:#f5f3ef;border:1px solid var(--edge);border-radius:12px;font-size:27px}.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.presets button{border:1px solid var(--edge);border-radius:9px;color:#b9bac5;background:#1b1c24;padding:10px 0;font-size:12px;font-weight:700}.presets .selected{border-color:#a75b48;color:#ffc2a0;background:#38251f}.primary,.reset,.install{width:100%;border-radius:13px;font-size:13px;letter-spacing:1px;font-weight:900;padding:15px;margin-top:12px}.primary{background:linear-gradient(110deg,#ff8c52,#ff5051);border:0;color:#210f10;box-shadow:0 5px 20px #ff594a30}.reset,.install{background:transparent;color:#b9bac5;border:1px solid var(--edge);margin-top:8px;padding:11px}.install[hidden]{display:none}footer{font-size:9px;letter-spacing:1.3px;text-align:center;color:#777b89;margin:15px 0 0}footer span{color:#d96b58}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.boom{position:absolute;top:110px;left:0;width:100%;font-size:clamp(42px,13vw,68px);font-style:italic;font-weight:1000;letter-spacing:-4px;color:#fff1b4;text-shadow:3px 4px #b94b27,0 0 24px #ff9b43;opacity:0;z-index:3;pointer-events:none}.boom span{color:#ff8550}.exploded .bomb{visibility:hidden;animation:none}.exploded .boom{animation:pop .65s cubic-bezier(.1,.7,.3,1) both}.exploded .arena{animation:shake .42s both;border-color:#a75b48}.exploded .status{color:#ffc28d}.exploded .status i{background:#ff9863}.exploded .clock{color:#ffb272}@keyframes spark{to{transform:scale(1.55);box-shadow:0 0 18px 7px #ff9544}}@keyframes pulse{from{transform:scale(.97) rotate(-2deg)}to{transform:scale(1.04) rotate(2deg)}}@keyframes shake{0%,100%{transform:translate(0)}20%,60%{transform:translate(-5px,2px)}40%,80%{transform:translate(5px,-2px)}}@keyframes pop{0%{opacity:0;transform:scale(.45) rotate(-8deg)}55%{opacity:1;transform:scale(1.12) rotate(-5deg)}100%{opacity:1;transform:scale(1) rotate(-5deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}.exploded .boom{opacity:1}}@media(max-height:680px){.arena{min-height:300px;padding:12px 20px}.bomb{transform:scale(.83);margin:-5px auto -15px}.clock{font-size:58px}.controls{margin-top:12px}footer{margin-top:8px}}
 #root{width:min(100%,430px)}#app{width:100%}
+
+.design-picker {
+  border: 0;
+  margin: 14px 0 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+.design-picker legend {
+  color: #c4c6d0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+  padding: 0;
+}
+.bomb .face {
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.bomb--crystal .sphere {
+  clip-path: polygon(50% 0, 88% 19%, 100% 57%, 74% 96%, 29% 100%, 0 62%, 13% 24%);
+  border-radius: 0;
+  background: conic-gradient(from 24deg, #baf5ff, #3b8dbf, #223468, #4fa3d7, #285581, #a7efff);
+}
+.bomb--crystal .face { color: #e7fbff; text-shadow: 0 0 12px #dcf8ff; }
+.bomb--magma .sphere {
+  border-radius: 36% 43% 38% 45%;
+  background: radial-gradient(circle at 48% 47%, #ffb857, #c53d21 29%, #531d2c 53%, #231421 77%);
+  box-shadow: inset 0 0 0 3px #ff7b453f, 0 9px 18px #0008;
+}
+.bomb--magma .face { color: #fff2a1; text-shadow: 0 0 15px #ff6a23; }
+.bomb--orbit .sphere {
+  background: radial-gradient(circle at 30% 23%, #ae9cff, #574398 36%, #231b4b 70%, #100d24);
+}
+.bomb--orbit .sphere::after {
+  content: "";
+  position: absolute;
+  inset: 50px -10px;
+  border: 3px solid #b7a5fa;
+  border-top-color: #b7a5fa50;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+.bomb--orbit .face { color: #dbd1ff; }
