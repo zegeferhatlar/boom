@@ -8,9 +8,9 @@ const format=n=>{const s=Math.ceil(Math.max(0,n));return `${String(Math.floor(s/
 
 const bombDesigns = [
   { id: 'classic', label: 'Klasik', symbol: '✦' },
-  { id: 'crystal', label: 'Kristal' },
-  { id: 'magma', label: 'Magma' },
-  { id: 'orbit', label: 'Yörünge' },
+  { id: 'cylinder', label: 'Silindir' },
+  { id: 'aerial', label: 'Kuyruklu' },
+  { id: 'disk', label: 'Yassı' },
 ];
 
 function Bomb({ design }) {
@@ -22,9 +22,9 @@ function Bomb({ design }) {
         <div className="cap" />
         <div className="sphere"><div className="shine" /><div className="face">{design.symbol}</div></div>
       </>}
-      {design.id === 'crystal' && <div className="crystal-body" />}
-      {design.id === 'magma' && <div className="magma-body" />}
-      {design.id === 'orbit' && <div className="orbit-body" />}
+      {design.id === 'cylinder' && <div className="cylinder-body" />}
+      {design.id === 'aerial' && <div className="aerial-body" />}
+      {design.id === 'disk' && <div className="disk-body" />}
     </div>
   );
 }
