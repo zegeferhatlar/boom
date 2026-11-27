@@ -27,7 +27,13 @@ function Bomb({ design }) {
         <div className="grenade-top"><span /></div>
         <div className="grenade-body" />
       </>}
-      {design.id === 'console' && <div className="console-body"><span className="console-screen" /><span className="console-keys" /></div>}
+      {design.id === 'console' && (
+        <div className="console-body">
+          <span className="console-cables" />
+          <span className="console-screen">✦</span>
+          <span className="console-keys" />
+        </div>
+      )}
     </div>
   );
 }

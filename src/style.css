@@ -109,6 +109,37 @@
   background: linear-gradient(90deg, #a57c53 0 14%, #78808b 14% 25%, #ac845f 25% 73%, #7f8791 73% 85%, #9b754e 85%);
   box-shadow: inset 0 3px 3px #ffe4bf70, 0 8px #5e4737, 6px 15px 15px #0009;
 }
+.console-cables {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  width: 84px;
+  height: 53px;
+  border-top: 4px solid #ecca63;
+  border-right: 4px solid #b9893b;
+  border-radius: 57% 46% 38% 0;
+  transform: rotate(12deg);
+  filter: drop-shadow(2px 4px 2px #0008);
+}
+.console-cables::before,
+.console-cables::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.console-cables::before {
+  inset: 6px 17px 12px -25px;
+  border: 4px solid transparent;
+  border-top-color: #e96158;
+  border-left-color: #af383a;
+  transform: rotate(-15deg);
+}
+.console-cables::after {
+  inset: 14px 6px 9px 1px;
+  border: 3px solid transparent;
+  border-top-color: #7dbac5;
+  transform: rotate(22deg);
+}
 .console-body::before {
   content: "";
   position: absolute;
@@ -123,11 +154,17 @@
   height: 24px;
   border: 3px solid #131a19;
   border-radius: 4px;
-  background: repeating-linear-gradient(0deg, #819b63 0 2px, #738d57 2px 4px);
+  display: grid;
+  place-items: center;
+  color: #d8ffb0;
+  font-size: 14px;
+  line-height: 1;
+  text-shadow: 0 0 7px #d6ff91;
+  background: repeating-linear-gradient(0deg, #364f38 0 2px, #2a422f 2px 4px);
   box-shadow: inset 0 2px 5px #1527199c;
 }
 .console-keys {
   position: absolute;
   inset: 56px 34px 23px;
-  background: radial-gradient(ellipse, #adb2b6 0 43%, transparent 48%) 0 0 / calc(100% / 3) calc(100% / 3);
+  background: radial-gradient(ellipse, #d4dae0 0 29%, #858e98 37% 44%, transparent 49%) 0 0 / calc(100% / 3) calc(100% / 3);
 }
