@@ -22,68 +22,112 @@
 }
 
 
-.cylinder-body,
-.aerial-body,
-.disk-body {
+
+.bundle-body,
+.grenade-body,
+.console-body {
   position: absolute;
   z-index: 2;
 }
-.cylinder-body {
-  inset: 34px 32px 6px;
-  border-radius: 50% / 12%;
-  background: linear-gradient(90deg, #252923, #555e49 27%, #444d3b 62%, #202621);
-  box-shadow: inset 0 -10px 12px #0007, 5px 8px 13px #0005;
+.bundle-body {
+  inset: 21px 35px 4px;
+  transform: rotate(19deg);
+  border-radius: 14px;
+  background: repeating-linear-gradient(90deg, #4f111c 0, #c4494a 10px, #a33239 21px, #6b1a22 29px, #310d15 31px);
+  box-shadow: 7px 10px 16px #0008, inset 0 4px 5px #ffad8e63;
 }
-.cylinder-body::before {
+.bundle-body::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 29px;
-  border: 2px solid #747b66;
+  inset: 36px -4px 22px;
+  border-block: 12px solid #22252c;
+  border-radius: 6px;
+  filter: drop-shadow(0 3px 2px #0008);
+}
+.bundle-dial {
+  position: absolute;
+  inset: 59px auto auto 15px;
+  width: 57px;
+  aspect-ratio: 1;
+  border: 5px solid #9298a5;
   border-radius: 50%;
-  background: linear-gradient(135deg, #7c8570, #363d30);
+  background: repeating-conic-gradient(#bcc1cc 0 4deg, #333945 4deg 30deg);
+  box-shadow: 3px 5px 7px #0009;
 }
-.cylinder-body::after {
+.bundle-dial::before {
   content: "";
   position: absolute;
-  inset: 48px 0 28px;
-  border-block: 7px solid #242b25;
-  background: linear-gradient(transparent, #9eaa851c);
-}
-.aerial-body {
-  inset: 43px 51px 0;
-  transform: rotate(32deg);
-  border-radius: 44% 44% 49% 49% / 29% 29% 52% 52%;
-  background: linear-gradient(90deg, #272c2c, #717c73 33%, #46524b 62%, #202726);
-  box-shadow: inset -6px -5px 12px #0006, 6px 8px 12px #0006;
-}
-.aerial-body::before {
-  content: "";
-  position: absolute;
-  inset: -32px -12px auto;
-  height: 66px;
-  background: linear-gradient(90deg, #353b39, #727a6d 48%, #2c3431);
-  clip-path: polygon(0 0, 23% 0, 50% 20%, 77% 0, 100% 0, 77% 82%, 66% 100%, 34% 100%, 23% 82%);
-}
-.disk-body {
-  inset: 77px -8px 13px;
-  border-radius: 50% / 36%;
-  background: linear-gradient(#68675b, #45463d 57%, #252623);
-  box-shadow: inset 0 -10px 0 #1f211e, 4px 9px 15px #0008;
-}
-.disk-body::before {
-  content: "";
-  position: absolute;
-  inset: -4px 0 auto;
-  height: 58%;
-  border: 3px solid #838272;
+  inset: 7px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #77786a 0 17%, #585b50 19% 49%, #646658 51%);
+  background: radial-gradient(circle, #ef7266 0 12%, #20252e 16%);
 }
-.disk-body::after {
+.bundle-dial::after {
   content: "";
   position: absolute;
-  inset: 35px 0 13px;
-  border-radius: 0 0 50% 50% / 0 0 67% 67%;
-  border-bottom: 3px solid #747265;
+  left: 50%;
+  bottom: 50%;
+  width: 3px;
+  height: 13px;
+  border-radius: 3px;
+  background: #ef7266;
+  transform: rotate(35deg);
+  transform-origin: bottom;
+}
+.grenade-top {
+  position: absolute;
+  inset: 18px 48px auto 61px;
+  height: 56px;
+  border-radius: 8px 11px 0 0;
+  background: linear-gradient(115deg, #7b8469, #343c32 54%);
+  box-shadow: inset 0 -9px #96834e;
+}
+.grenade-top span {
+  position: absolute;
+  top: 4px;
+  left: -17px;
+  width: 31px;
+  height: 36px;
+  border: 4px solid #a2a697;
+  border-radius: 50%;
+  transform: rotate(-26deg);
+  box-shadow: 2px 3px 4px #0009;
+}
+.grenade-body {
+  inset: 57px 23px 3px;
+  border-radius: 31% 31% 44% 44% / 29% 29% 52% 52%;
+  background:
+    radial-gradient(ellipse at 27% 19%, #d9e1ab60, transparent 53%),
+    radial-gradient(ellipse at 79% 88%, #050907c9, transparent 75%),
+    repeating-linear-gradient(90deg, transparent 0 23px, #141d18 26px, #9ca37a 29px, transparent 32px),
+    repeating-linear-gradient(#646f53 0 17px, #263129 21px, #95a07b 24px, #646f53 26px);
+  box-shadow: inset 0 3px 6px #c0c69d6b, 6px 9px 14px #0008;
+}
+.console-body {
+  inset: 35px 17px 15px;
+  transform: rotate(-15deg) skewX(7deg);
+  border-radius: 15px;
+  background: linear-gradient(90deg, #a57c53 0 14%, #78808b 14% 25%, #ac845f 25% 73%, #7f8791 73% 85%, #9b754e 85%);
+  box-shadow: inset 0 3px 3px #ffe4bf70, 0 8px #5e4737, 6px 15px 15px #0009;
+}
+.console-body::before {
+  content: "";
+  position: absolute;
+  inset: 12px 18px;
+  border-radius: 8px;
+  background: linear-gradient(150deg, #414852, #16191e 60%);
+  box-shadow: 3px 5px 6px #0009;
+}
+.console-screen {
+  position: absolute;
+  inset: 21px 27px auto;
+  height: 24px;
+  border: 3px solid #131a19;
+  border-radius: 4px;
+  background: repeating-linear-gradient(0deg, #819b63 0 2px, #738d57 2px 4px);
+  box-shadow: inset 0 2px 5px #1527199c;
+}
+.console-keys {
+  position: absolute;
+  inset: 56px 34px 23px;
+  background: radial-gradient(ellipse, #adb2b6 0 43%, transparent 48%) 0 0 / calc(100% / 3) calc(100% / 3);
 }
