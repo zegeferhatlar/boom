@@ -8,12 +8,26 @@ const format=n=>{const s=Math.ceil(Math.max(0,n));return `${String(Math.floor(s/
 
 const bombDesigns = [
   { id: 'classic', label: 'Klasik', symbol: '✦' },
-  { id: 'crystal', label: 'Kristal', symbol: '❄' },
-  { id: 'magma', label: 'Magma', symbol: '✹' },
-  { id: 'orbit', label: 'Yörünge', symbol: '◎' },
+  { id: 'crystal', label: 'Kristal' },
+  { id: 'magma', label: 'Magma' },
+  { id: 'orbit', label: 'Yörünge' },
 ];
 
-function Bomb({ design }){return <div className={`bomb bomb--${design.id}`} aria-hidden="true"><div className="wick"><span/></div><div className="cap"/><div className="sphere"><div className="shine"/><div className="face">{design.symbol}</div></div><div className="shadow"/></div>;}
+function Bomb({ design }) {
+  return (
+    <div className={`bomb bomb--${design.id}`} aria-hidden="true">
+      <div className="shadow" />
+      {design.id === 'classic' && <>
+        <div className="wick"><span /></div>
+        <div className="cap" />
+        <div className="sphere"><div className="shine" /><div className="face">{design.symbol}</div></div>
+      </>}
+      {design.id === 'crystal' && <div className="crystal-body" />}
+      {design.id === 'magma' && <div className="magma-body" />}
+      {design.id === 'orbit' && <div className="orbit-body" />}
+    </div>
+  );
+}
 
 export default function App(){
   const [duration,setDuration]=useState(30);
